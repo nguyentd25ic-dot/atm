@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.ColumnConstraints?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.atm.controller.RegisterController" styleClass="scene-bg">
+    <children>
+        <VBox alignment="CENTER" spacing="20">
+            <Label text="Tạo tài khoản mới" styleClass="brand-title"/>
+            <VBox spacing="14" prefWidth="420" styleClass="card">
+                <Label text="Điền thông tin cá nhân" styleClass="card-title"/>
+                <GridPane hgap="12" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    <TextField fx:id="usernameField" promptText="Tên đăng nhập" styleClass="material-field" GridPane.columnSpan="2"/>
+                    <TextField fx:id="emailField" promptText="Email" styleClass="material-field" GridPane.columnSpan="2"/>
+                    <PasswordField fx:id="passwordField" promptText="Mật khẩu" styleClass="material-field" GridPane.columnSpan="2"/>
+                    <PasswordField fx:id="pinField" promptText="PIN gồm 6 số" styleClass="material-field" GridPane.columnSpan="2"/>
+                </GridPane>
+                <Button text="Tạo tài khoản" onAction="#handleRegister" maxWidth="Infinity" styleClass="primary-btn"/>
+                <Button text="Quay lại đăng nhập" onAction="#handleBackToLogin" maxWidth="Infinity" styleClass="ghost-btn"/>
+                <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+            </VBox>
+        </VBox>
+    </children>
+</StackPane>

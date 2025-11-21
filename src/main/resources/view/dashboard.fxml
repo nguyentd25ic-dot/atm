@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.Region?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.atm.controller.DashboardController" styleClass="scene-bg">
+    <children>
+        <BorderPane prefWidth="1000" prefHeight="640">
+            <top>
+                <HBox spacing="18" alignment="CENTER_LEFT" styleClass="toolbar">
+                    <VBox spacing="4">
+                        <Label fx:id="welcomeLabel" styleClass="card-title"/>
+                        <Label fx:id="updatedLabel" style="-fx-text-fill: #607d8b;"/>
+                    </VBox>
+                    <HBox spacing="8">
+                        <Label fx:id="roleChip" styleClass="chip"/>
+                        <Label fx:id="statusChip" styleClass="chip status-chip"/>
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Yêu cầu OTP" onAction="#requestOtp" styleClass="ghost-btn"/>
+                    <Button text="Đăng xuất" onAction="#handleLogout" styleClass="primary-btn"/>
+                </HBox>
+            </top>
+            <center>
+                <VBox spacing="20" padding="30">
+                    <HBox spacing="18">
+                        <VBox styleClass="stat-card" alignment="CENTER_LEFT">
+                            <Label text="Số dư khả dụng" styleClass="subtitle"/>
+                            <Label fx:id="balanceChip" styleClass="value"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" alignment="CENTER_LEFT">
+                            <Label text="Trạng thái tài khoản" styleClass="subtitle"/>
+                            <Label fx:id="dashboardStatusLabel" wrapText="true"/>
+                        </VBox>
+                    </HBox>
+                    <GridPane hgap="18" vgap="18">
+                        <Button text="Nạp tiền" onAction="#openDeposit" styleClass="action-tile" GridPane.columnIndex="0" GridPane.rowIndex="0" minWidth="220" minHeight="110"/>
+                        <Button text="Rút tiền" onAction="#openWithdraw" styleClass="action-tile" GridPane.columnIndex="1" GridPane.rowIndex="0" minWidth="220" minHeight="110"/>
+                        <Button text="Xem số dư &amp; lịch sử" onAction="#openBalance" styleClass="action-tile" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2" minHeight="110"/>
+                    </GridPane>
+                </VBox>
+            </center>
+        </BorderPane>
+    </children>
+</StackPane>

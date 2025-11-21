@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.FlowPane?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.atm.controller.BalanceController" styleClass="scene-bg">
+    <children>
+        <VBox spacing="20" alignment="TOP_CENTER">
+            <Label text="Số dư &amp; Lịch sử" styleClass="brand-title"/>
+            <FlowPane alignment="CENTER" hgap="18" vgap="18" prefWrapLength="920">
+                <VBox spacing="14" prefWidth="320" styleClass="card">
+                    <Label text="Xác thực quyền xem" styleClass="card-title"/>
+                    <Label text="Nhập mật khẩu để tải số dư và lịch sử gần nhất." wrapText="true"/>
+                    <PasswordField fx:id="passwordField" promptText="Mật khẩu" styleClass="material-field"/>
+                    <Button text="Tải dữ liệu" onAction="#handleRefresh" maxWidth="Infinity" styleClass="primary-btn"/>
+                    <VBox spacing="6">
+                        <Label text="Số dư hiện tại" style="-fx-text-fill: #607d8b; -fx-font-size: 13px;"/>
+                        <Label fx:id="balanceLabel" styleClass="balance-label"/>
+                    </VBox>
+                    <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+                </VBox>
+                <VBox spacing="12" prefWidth="520" styleClass="card">
+                    <Label text="Lịch sử giao dịch" styleClass="card-title"/>
+                    <TableView fx:id="historyTable" prefHeight="320">
+                        <columns>
+                            <TableColumn fx:id="typeColumn" text="Loại" prefWidth="150"/>
+                            <TableColumn fx:id="amountColumn" text="Số tiền" prefWidth="160"/>
+                            <TableColumn fx:id="dateColumn" text="Thời gian" prefWidth="210"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </FlowPane>
+        </VBox>
+    </children>
+</StackPane>

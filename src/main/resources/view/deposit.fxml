@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.FlowPane?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.atm.controller.DepositController" styleClass="scene-bg">
+    <children>
+        <FlowPane alignment="CENTER" hgap="24" vgap="20" prefWrapLength="720">
+            <VBox spacing="18" prefWidth="360" styleClass="card">
+                <Label text="Nạp tiền" styleClass="card-title"/>
+                <Label text="Nhập số tiền cần nạp và xác thực bằng PIN." wrapText="true"/>
+                <TextField fx:id="amountField" promptText="Số tiền" styleClass="material-field"/>
+                <PasswordField fx:id="pinField" promptText="PIN" styleClass="material-field"/>
+                <Button text="Xác nhận nạp" onAction="#handleDeposit" maxWidth="Infinity" styleClass="primary-btn"/>
+                <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+            </VBox>
+            <VBox spacing="12" prefWidth="260" styleClass="info-card">
+                <Label text="Lưu ý an toàn" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                <Label wrapText="true" text="• Chỉ nạp tiền khi bạn đang ở môi trường tin cậy."/>
+                <Label wrapText="true" text="• Không chia sẻ PIN cho người khác."/>
+                <Label wrapText="true" text="• Giao dịch được ghi nhận ngay sau khi xác nhận."/>
+            </VBox>
+        </FlowPane>
+    </children>
+</StackPane>

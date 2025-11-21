@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.FlowPane?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.atm.controller.WithdrawalController" styleClass="scene-bg">
+    <children>
+        <FlowPane alignment="CENTER" hgap="24" vgap="20" prefWrapLength="720">
+            <VBox spacing="18" prefWidth="360" styleClass="card">
+                <Label text="Rút tiền" styleClass="card-title"/>
+                <Label text="Xác nhận giao dịch rút với PIN bảo mật." wrapText="true"/>
+                <TextField fx:id="amountField" promptText="Số tiền" styleClass="material-field"/>
+                <PasswordField fx:id="pinField" promptText="PIN" styleClass="material-field"/>
+                <Button text="Rút ngay" onAction="#handleWithdraw" maxWidth="Infinity" styleClass="primary-btn"/>
+                <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+            </VBox>
+            <VBox spacing="12" prefWidth="260" styleClass="info-card">
+                <Label text="Gợi ý" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                <Label wrapText="true" text="• Mỗi lần rút tối đa 20.000.000 VND."/>
+                <Label wrapText="true" text="• Đảm bảo số dư duy trì tối thiểu 50.000 VND."/>
+                <Label wrapText="true" text="• Kiểm tra kỹ trước khi xác nhận."/>
+            </VBox>
+        </FlowPane>
+    </children>
+</StackPane>
